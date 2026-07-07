@@ -1,0 +1,368 @@
+
+<style>
+  :root { --teal: #2dd4bf; --teal-dim: #14b8a6; --dark-card: color-mix(in srgb, var(--surface-1) 80%, transparent); }
+  .ob-wrap { padding: 1.5rem 0; max-width: 680px; }
+  .phase-block { margin-bottom: 2rem; border-radius: 12px; border: 0.5px solid var(--border); overflow: hidden; }
+  .phase-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface-1); cursor: pointer; user-select: none; }
+  .phase-number { width: 28px; height: 28px; border-radius: 50%; background: #2dd4bf22; border: 1px solid #2dd4bf66; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--teal); flex-shrink: 0; }
+  .phase-title { font-size: 15px; font-weight: 500; color: var(--text-primary); flex: 1; }
+  .phase-badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .badge-hook { background: #fbbf2422; color: #f59e0b; border: 0.5px solid #f59e0b44; }
+  .badge-personal { background: #2dd4bf22; color: #2dd4bf; border: 0.5px solid #2dd4bf44; }
+  .badge-ai { background: #a78bfa22; color: #a78bfa; border: 0.5px solid #a78bfa44; }
+  .badge-convert { background: #f472b622; color: #f472b6; border: 0.5px solid #f472b644; }
+  .badge-setup { background: #34d36222; color: #34d362; border: 0.5px solid #34d36244; }
+  .phase-chevron { font-size: 13px; color: var(--text-muted); transition: transform 0.2s; }
+  .phase-chevron.open { transform: rotate(180deg); }
+  .phase-body { padding: 0 18px; max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1), padding 0.2s; }
+  .phase-body.open { padding: 2px 18px 18px; max-height: 1800px; }
+  .screen-card { background: var(--surface-1); border-radius: 10px; border: 0.5px solid var(--border); padding: 14px 16px; margin-bottom: 10px; }
+  .screen-name { font-size: 12px; font-weight: 500; color: #2dd4bf; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .screen-hook { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; line-height: 1.5; }
+  .screen-detail { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  .psy-tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #7c3aed22; color: #a78bfa; border: 0.5px solid #a78bfa33; margin-right: 4px; margin-top: 4px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #2dd4bf; display: inline-block; margin-right: 6px; flex-shrink: 0; margin-top: 6px; }
+  .row { display: flex; align-items: flex-start; }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 10px 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+  .cta-box { border-radius: 12px; border: 1px solid #2dd4bf55; background: #2dd4bf0d; padding: 18px; margin-top: 1.5rem; }
+  .cta-title { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 10px; }
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cta-item { background: var(--surface-1); border-radius: 8px; padding: 10px 12px; border: 0.5px solid var(--border); }
+  .cta-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+  .cta-val { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+</style>
+
+<div class="ob-wrap">
+
+  <div style="margin-bottom:1.5rem;">
+    <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin:0;">Click each phase to expand. The flow moves from emotional hook → diagnostic → AI analysis → setup → paywall.</p>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="phase-badge badge-hook" style="font-size:10px;">hook</span> emotional entry</div>
+    <div class="legend-item"><span class="phase-badge badge-personal" style="font-size:10px;">personal</span> personalization</div>
+    <div class="legend-item"><span class="phase-badge badge-ai" style="font-size:10px;">AI</span> AI moment</div>
+    <div class="legend-item"><span class="phase-badge badge-convert" style="font-size:10px;">convert</span> subscription offer</div>
+    <div class="legend-item"><span class="phase-badge badge-setup" style="font-size:10px;">setup</span> product setup</div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="toggle(this)">
+      <div class="phase-number">1</div>
+      <div class="phase-title">The Mirror — Emotional Entry</div>
+      <span class="phase-badge badge-hook">hook</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 1 · The Confrontation</div>
+        <div class="screen-hook">"You know exactly what you should be doing right now. Why aren't you doing it?"</div>
+        <div class="screen-detail">Full-screen dark. Teal headline fades in slowly. No logo yet — pure emotion. Single tap to continue. <br>No skip button.</div>
+        <div><span class="psy-tag">pattern interrupt</span><span class="psy-tag">Zeigarnik effect</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 2 · The Mirror</div>
+        <div class="screen-hook">"Pick the one that hurts most to read."</div>
+        <div class="screen-detail">
+          Multi-select cards (tap to highlight):<br>
+          <div class="row" style="margin-top:6px;"><span class="dot" style="margin-top:7px;"></span><span>"I start strong every week — then fall apart by Wednesday"</span></div>
+          <div class="row"><span class="dot" style="margin-top:7px;"></span><span>"I spend hours feeling busy but nothing important actually gets done"</span></div>
+          <div class="row"><span class="dot" style="margin-top:7px;"></span><span>"I know my goals — I just can't make myself consistent"</span></div>
+          <div class="row"><span class="dot" style="margin-top:7px;"></span><span>"I'm distracted all day. I pick up my phone and lose an hour"</span></div>
+          <div class="row"><span class="dot" style="margin-top:7px;"></span><span>"I've tried 10 different apps. None of them stuck"</span></div>
+        </div>
+        <div><span class="psy-tag">emotional resonance</span><span class="psy-tag">identity priming</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 3 · The Acknowledgement</div>
+        <div class="screen-hook">Personalised response from selections. E.g. if they picked "distracted all day": <em>"3 hours of your day are leaking. You feel it, but you can't see where. That changes today."</em></div>
+        <div class="screen-detail">AI-style typewriter animation. Response matches their selections. This is the first moment they feel seen.</div>
+        <div><span class="psy-tag">validation loop</span><span class="psy-tag">social proof via framing</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="toggle(this)">
+      <div class="phase-number">2</div>
+      <div class="phase-title">The Diagnostic — Who Are You Really?</div>
+      <span class="phase-badge badge-personal">personal</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 4 · Identity Anchor</div>
+        <div class="screen-hook">"Right now, which of these comes closest to describing you?"</div>
+        <div class="screen-detail">Single-select icon cards (large tap targets, 2×2 grid):<br>
+          🎯 The Ambitious Procrastinator — Big vision, low follow-through<br>
+          ⚡ The Scattered Performer — Capable but unfocused<br>
+          🔄 The Restart Addict — Always beginning again<br>
+          🌀 The Drifter — Not sure what I even want yet
+        </div>
+        <div><span class="psy-tag">identity labeling</span><span class="psy-tag">self-categorisation</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 5 · Life Area Diagnosis</div>
+        <div class="screen-hook">"Which areas of your life feel most out of control?"</div>
+        <div class="screen-detail">Multi-select pill grid (2 columns):<br>
+          Health & Fitness · Deep Work / Career · Finance<br>
+          Mindset & Mental Health · Relationships · Learning & Reading<br>
+          <br>→ Used to autofill 2 North Star Goals with identity + area.
+        </div>
+        <div><span class="psy-tag">loss aversion</span><span class="psy-tag">specificity effect</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 6 · The Biggest Villain</div>
+        <div class="screen-hook">"What actually kills your focus?"</div>
+        <div class="screen-detail">Multi-select (pick up to 3):<br>
+          📱 Phone / social media · 😴 Low energy / sleep<br>
+          🗓 No structure or plan · 🤯 Mental overwhelm<br>
+          👥 Other people's urgency · 🎮 Entertainment rabbit holes<br>
+          <br>→ Used to autofill 1 Habit Stack (anchor = their villain trigger).
+        </div>
+        <div><span class="psy-tag">threat salience</span><span class="psy-tag">problem-first framing</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 7 · Commitment Level</div>
+        <div class="screen-hook">"How serious are you — really?"</div>
+        <div class="screen-detail">Single-select, honest options (no fake answers):<br>
+          🔥 All in. I'm done drifting.<br>
+          🧪 Curious. I want to see if this works first.<br>
+          😩 Desperate. Things need to change.<br>
+          <br>→ Feeds tone of AI analysis later.
+        </div>
+        <div><span class="psy-tag">commitment escalation</span><span class="psy-tag">foot-in-the-door</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 8 · Morning Routine Anchor</div>
+        <div class="screen-hook">"What's the first thing you do after waking up?"</div>
+        <div class="screen-detail">Single-select (used as habit stack anchor):<br>
+          ☕ Make coffee / tea · 📱 Check phone · 🚿 Shower<br>
+          🏃 Work out · 🍳 Make breakfast · Nothing consistent
+          <br><br>→ Autofills Habit Stack anchor field.
+        </div>
+        <div><span class="psy-tag">behaviour chaining</span><span class="psy-tag">habit stacking science</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="toggle(this)">
+      <div class="phase-number">3</div>
+      <div class="phase-title">The AI Analysis — The Architect Speaks</div>
+      <span class="phase-badge badge-ai">AI</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 9 · Scanning Animation</div>
+        <div class="screen-hook">"Your Architect is analysing your profile..."</div>
+        <div class="screen-detail">
+          Animated loading screen. Shows tags appearing one by one:<br>
+          ✦ Identity type detected<br>
+          ✦ Primary friction points mapped<br>
+          ✦ Habit anchor identified<br>
+          ✦ North Star trajectory calculating...<br>
+          <br>3-4 seconds of perceived intelligence — builds anticipation.
+        </div>
+        <div><span class="psy-tag">artificial scarcity of insight</span><span class="psy-tag">anticipation building</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 10 · The Verdict</div>
+        <div class="screen-hook">Personalised AI analysis card — typewriter effect. Example: "You're not lazy. You're architecturally broken. You have ambition without infrastructure. We're going to fix that."</div>
+        <div class="screen-detail">
+          Adapts based on their archetype + selections. 3 bullet diagnosis:<br>
+          • Your core gap: [specifc insight from Q4 answers]<br>
+          • Your biggest threat: [from villain Q]<br>
+          • Your first move: [linked to their morning anchor]<br>
+          <br>Teal robot avatar. Typewriter reveal. "ARCHITECT'S ANALYSIS" header.
+        </div>
+        <div><span class="psy-tag">personalisation illusion</span><span class="psy-tag">authority + expertise</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 11 · The Blueprint Preview</div>
+        <div class="screen-hook">"Here's what your system will look like — built from your answers."</div>
+        <div class="screen-detail">
+          Blurred/locked preview cards appear:<br>
+          🎯 North Star Goals (2 rows visible, personalised labels)<br>
+          🔥 Habit Stack Protocol (anchor from their morning Q)<br>
+          📋 To-Do Architecture<br>
+          🔒 "Unlock to activate your blueprint" overlaid on top.
+          <br><br>→ Transitions directly into subscription offer.
+        </div>
+        <div><span class="psy-tag">IKEA effect</span><span class="psy-tag">sunk cost momentum</span><span class="psy-tag">loss aversion</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="toggle(this)">
+      <div class="phase-number">4</div>
+      <div class="phase-title">The Offer — One-Time Annual Paywall</div>
+      <span class="phase-badge badge-convert">convert</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 12 · The Setup Moment</div>
+        <div class="screen-hook">"Your blueprint is ready. Before we activate it — one decision."</div>
+        <div class="screen-detail">
+          Hero text: <strong>"This offer only appears once."</strong><br>
+          Framing: "Most people drift for another year. The ones who don't make one decision: they commit."<br><br>
+          Plan card with ONE offer: Annual Plan<br>
+          • Price: your price (shown as per-day cost, e.g. "₹X/day")<br>
+          • "Less than a coffee. More than a year of excuses."<br>
+          • What's included: all 12 features listed with checkmarks
+        </div>
+        <div><span class="psy-tag">scarcity framing</span><span class="psy-tag">anchoring</span><span class="psy-tag">pain-of-paying reduction</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 12b · Social Proof Strip</div>
+        <div class="screen-hook">Below the offer card — quick proof signals:</div>
+        <div class="screen-detail">
+          ⭐⭐⭐⭐⭐ "4.8 from X users"<br>
+          💬 One short testimonial quote (rotating, matches their archetype)<br>
+          🔒 "Cancel anytime. No questions. Your data stays yours."<br><br>
+          Two buttons: <strong>[Start Building — Annual]</strong> | [Continue Free — limited access]<br>
+          Free tier continues — not a hard wall. Reduces resistance.
+        </div>
+        <div><span class="psy-tag">social proof</span><span class="psy-tag">risk reversal</span><span class="psy-tag">soft gate</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 12c · If They Choose Free</div>
+        <div class="screen-hook">"No problem. Let's get started — but I'll remind you what you're missing."</div>
+        <div class="screen-detail">
+          Proceeds to setup. Locked features show a subtle 🔒 badge throughout the app.<br>
+          After Day 3, trigger a second in-app offer with streak-based copy:<br>
+          "You've shown up 3 days in a row. That's rare. Unlock the full system?"
+        </div>
+        <div><span class="psy-tag">reciprocity loop</span><span class="psy-tag">investment escalation</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="toggle(this)">
+      <div class="phase-number">5</div>
+      <div class="phase-title">Activation — Building the System Together</div>
+      <span class="phase-badge badge-setup">setup</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 13 · North Star Goals (autofilled)</div>
+        <div class="screen-hook">"Your Architect has drafted your first two goals. Edit them or make them yours."</div>
+        <div class="screen-detail">
+          2 columns, pre-filled from life area + archetype answers. Example:<br><br>
+          <strong>Goal 1:</strong> IDENTITY: A Deep Worker<br>
+          "Complete 4 hours of focused work daily, no exceptions"<br><br>
+          <strong>Goal 2:</strong> IDENTITY: A Health Stoic (or their picked area)<br>
+          "Train 4x a week regardless of how I feel"<br><br>
+          Both editable inline. "Looks good" button confirms and locks them in with animation.
+        </div>
+        <div><span class="psy-tag">ownership effect</span><span class="psy-tag">autonomy support</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 14 · Habit Stack (autofilled)</div>
+        <div class="screen-hook">"Your morning anchor is already set. Add one new behaviour to it."</div>
+        <div class="screen-detail">
+          Autofilled: <strong>ANCHOR:</strong> [their morning answer e.g. "Pour my morning coffee"]<br>
+          <strong>ACTION:</strong> Two suggestions based on life area pick.<br>
+          User taps one or writes their own. Confirms with single button.
+        </div>
+        <div><span class="psy-tag">ease of first win</span><span class="psy-tag">behaviour specificity</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 15 · Two Starter Habits (autofilled)</div>
+        <div class="screen-hook">"Two habits, pre-loaded for you. Track your first day starting today."</div>
+        <div class="screen-detail">
+          Autofilled from their focus area. Examples:<br>
+          • "Read 20 pages before bed" (if Reading was selected)<br>
+          • "Walk 7k steps" (if Health was selected)<br><br>
+          Both pre-ticked in Growth Ledger. Editable. Emphasise: "Your streak starts now."
+        </div>
+        <div><span class="psy-tag">progress momentum</span><span class="psy-tag">commitment device</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 16 · Notification Permission</div>
+        <div class="screen-hook">"Your Architect needs to reach you. This is how discipline shows up."</div>
+        <div class="screen-detail">
+          Explain before asking — transparency screen first:<br>
+          "We'll send you 2 reminders max per day. Your habit check-in + your evening audit. No spam. No noise. Just your system."<br><br>
+          [Allow Notifications] button → triggers OS permission prompt.<br>
+          "Skip for now" available — doesn't block. Retry nudge after first habit miss.
+        </div>
+        <div><span class="psy-tag">pre-suasion</span><span class="psy-tag">transparency trust</span></div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-name">Screen 17 · Activation Moment</div>
+        <div class="screen-hook">"Your system is live. The Architect is watching."</div>
+        <div class="screen-detail">
+          Celebration screen. Teal particle effect. Robot avatar gives personalised message.<br>
+          Summary card: Goals set ✓ · Habit Stack ✓ · Habits loaded ✓ · Streak: Day 1<br><br>
+          "Every day you show up, the Architect learns more about you."<br>
+          Single CTA: [Enter the System]
+        </div>
+        <div><span class="psy-tag">fresh start effect</span><span class="psy-tag">identity affirmation</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA Summary -->
+  <div class="cta-box">
+    <div class="cta-title">Conversion Strategy Summary</div>
+    <div class="cta-grid">
+      <div class="cta-item"><div class="cta-label">paywall timing</div><div class="cta-val">After AI analysis — peak curiosity</div></div>
+      <div class="cta-item"><div class="cta-label">offer type</div><div class="cta-val">One-time annual, shown once only</div></div>
+      <div class="cta-item"><div class="cta-label">soft gate</div><div class="cta-val">Free tier available, features locked</div></div>
+      <div class="cta-item"><div class="cta-label">re-engage</div><div class="cta-val">Day 3 streak-based second offer</div></div>
+      <div class="cta-item"><div class="cta-label">price framing</div><div class="cta-val">Per-day cost + coffee comparison</div></div>
+      <div class="cta-item"><div class="cta-label">screens total</div><div class="cta-val">17 screens, ~4–6 min flow</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.phase-chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+// Open first phase by default
+document.querySelector('.phase-body').classList.add('open');
+document.querySelector('.phase-chevron').classList.add('open');
+</script>
